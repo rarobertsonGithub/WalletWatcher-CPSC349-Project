@@ -1,0 +1,98 @@
+body {
+    margin: 0;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background-color:indianred;
+    color:black;
+}
+
+header {
+    background-color:brown;
+    color: white;
+    padding: 20px;
+}
+
+nav a {
+    color:thistle;
+    margin-right: 18px;
+    padding: 18px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.cards {
+    display:flex;
+    gap: 30px;
+    padding:20px 0px;
+}
+
+.card, .section {
+    background-color: lightblue;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 3px solid black;
+}
+
+.card {
+    flex: 2;
+}
+
+.card h4{
+    margin-top: 0;
+    font-size: 20px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif
+}
+
+.income {
+    color: #218653
+}
+
+.expense {
+    color: red
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+}
+
+.progress {
+    height: 14px;
+    background-color: #e5e5ee;
+    border-radius: 7px;
+    overflow: hidden;
+    margin: 8px 0 18px;
+}
+
+.housing-used {
+    height: 100%;
+    width: 88%;
+    background-color: #6756c9;
+}
+
+.food-used {
+    height: 100%;
+    width: 84%;
+    background-color: #e6a04b;
+}
+
+.transport-used {
+    height: 100%;
+    width: 70%;
+    background-color: #4d94d6;
+}
+
+.other-used {
+    height: 100%;
+    width: 46%;
+    background-color: #54a889;
+}
