@@ -1,47 +1,93 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <!-- Match the layout width to the device width so responsive styles work on phones. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Defer wallet.js until the HTML has been parsed so it can find the page controls. -->
+    <script src="wallet.js" defer></script>
     <title> Wallet Watcher | Home Page </title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<!-- The data-page value selects this page’s setup function in wallet.js. -->
+<body data-page="index">
     <header>
         <h1> Wallet Watcher </h1>
-        <h2> Group Members: Robbie Robertson & Jared De La Cruz</h2>
+        <!-- Shared links connect the home, analytics, and assistant pages. -->
         <nav>
             <a href="index.html">Index</a>
             <a href="analytics.html">Analytics</a>
             <a href="assistant.html">AI Assistant</a>
         </nav>
     </header>
-    
-    <main>
-        <h3> Financial Overview</h3>
+    <!-- The shared script reveals this status message if loading or saving data fails. -->
+    <p id="storage-status" role="status" hidden></p>
 
+    <main>
+        <h2>Financial Overview</h2>
+
+        <!-- JavaScript fills these cards with the all-time balance and current-month totals. -->
         <section class="cards">
             <div class="card">
                 <h4>Current Balance</h4>
-                <p>$3,421.00</p>
+                <p id="balance"></p>
             </div>
             <div class="card">
                 <h4>Income for the Month</h4>
-                <p class="income">$543.00</p>
+                <p id="month-income" class="income"></p>
             </div>
             <div class="card">
                 <h4>Expenses for the Month</h4>
-                <p class="expense">$329.00</p>
+                <p id="month-expenses" class="expense"></p>
             </div>
         </section>
 
         <section class="section">
-            <h5>Transactions</h5>
-            <table>
-                <tr><th>Transaction</th><th>Category</th><th>Amount</th></tr>
-                <tr><td>Paycheck</td><td>Income</td><td class="income">+$1,925.00</td></tr>
-                <tr><td>Rent</td><td>Housing</td><td class="expense">-$1,050.00</td></tr>
-                <tr><td>Groceries</td><td>Food</td><td class="expense">-$65.20</td></tr>
-                <tr><td>Bus pass</td><td>Transport</td><td class="expense">-$25.00</td></tr>
-            </table>
+            <h3>Log a Transaction</h3>
+            <!-- The browser validates required fields, dates, and dollar amounts before submission. -->
+            <form id="transaction-form">
+                <label>Description <input name="description" required maxlength="80"></label>
+                <label>Type
+                    <select name="kind"><option value="expense">Expense</option><option value="income">Income</option></select>
+                </label>
+                <!-- JavaScript swaps the available categories when the transaction type changes. -->
+                <label>Category <select name="category" required></select></label>
+                <label>Amount ($) <input name="amount" type="number" min="0.01" max="999999999.99" step="0.01" required></label>
+                <label>Date <input name="date" type="date" required></label>
+                <button type="submit">Add transaction</button>
+            </form>
+            <!-- Announce the result of adding a transaction without moving focus. -->
+            <p id="transaction-status" role="status"></p>
+        </section>
+
+        <section class="section">
+            <h3>Monthly Budget Limits</h3>
+            <!-- Edit a recurring monthly limit for a spending category. Zero is a valid limit. -->
+            <form id="budget-form">
+                <label>Category <select name="category"></select></label>
+                <label>Limit ($) <input name="limit" type="number" min="0" max="999999999.99" step="0.01" required></label>
+                <button type="submit">Save limit</button>
+                <!-- The remove button has its own handler and does not submit the form. -->
+                <button type="button" id="remove-limit">Remove limit</button>
+            </form>
+            <p id="budget-status" role="status"></p>
+            <!-- JavaScript fills this list with current-month spending and limit messages. -->
+            <ul id="budget-summary" aria-live="polite"></ul>
+        </section>
+
+        <section class="section">
+            <h3>Transactions</h3>
+            <!-- The empty message is hidden when the transaction table has rows. -->
+            <p id="empty-transactions">No transactions logged yet.</p>
+            <!-- The wrapper can scroll horizontally if the table exceeds the available width. -->
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th scope="col">Date</th><th scope="col">Transaction</th><th scope="col">Category</th><th scope="col">Amount</th></tr></thead>
+                    <!-- JavaScript inserts the saved transactions here in descending date order. -->
+                    <tbody id="transaction-list"></tbody>
+                </table>
+            </div>
         </section>
     </main>
 </body>

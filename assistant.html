@@ -1,26 +1,40 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Wallet Watcher - Analytics</title>
+    <meta charset="utf-8">
+    <!-- Match the layout width to the device width so responsive styles work on phones. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Defer wallet.js until the HTML has been parsed so it can find the page controls. -->
+    <script src="wallet.js" defer></script>
+    <title>Wallet Watcher - AI Assistant</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<!-- The data-page value selects this page’s setup function in wallet.js. -->
+<body data-page="assistant">
     <header>
         <h1> Wallet Watcher </h1>
+        <!-- Shared links connect the home, analytics, and assistant pages. -->
         <nav>
             <a href="index.html">Index</a>
             <a href="analytics.html">Analytics</a>
             <a href="assistant.html">AI Assistant</a>
         </nav>
     </header>
+    <!-- The shared script reveals this status message if loading or saving data fails. -->
+    <p id="storage-status" role="status" hidden></p>
+    <main>
+        <h2>AI Assistant</h2>
+        <section class="section">
+            <p>This rule-based demo uses your logged transactions and budget limits. Ask about spending, your budget, savings, income, or balance.</p>
+            <!-- The shared script handles questions locally using keyword rules and the saved wallet. -->
+            <form id="assistant-form">
+                <label>Question <input name="question" type="text" maxlength="250" placeholder="Where did I spend the most?" required></label>
+                <button type="submit">Ask</button>
+            </form>
+            <!-- The log receives each new question and reply so assistive technology can announce them. -->
+            <div id="assistant-log" role="log" aria-label="Conversation"></div>
+        </section>
+    </main>
 </body>
-
-<main>
-    <h2>AI Assistant</h2>
-
-    <section class="section">
-        <h3>AI Assistant</h3>
-        <p class="chat-example">Prompt Field</p>
-        <input type="text" placeholder="Please enter a question.">
-    </section>
-</main>
+</html>

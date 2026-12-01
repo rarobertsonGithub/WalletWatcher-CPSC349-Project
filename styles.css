@@ -1,3 +1,4 @@
+/* Set the default page colors and serif font, and remove the browser’s outer margin. */
 body {
     margin: 0;
     font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
@@ -5,12 +6,14 @@ body {
     color:black;
 }
 
+/* Give the shared masthead its own background and internal spacing. */
 header {
     background-color:brown;
     color: white;
     padding: 20px;
 }
 
+/* Space the navigation links and underline them on hover. */
 nav a {
     color:thistle;
     margin-right: 18px;
@@ -22,18 +25,21 @@ nav a:hover {
     text-decoration: underline;
 }
 
+/* Center the main content, cap its width, and keep padding at the page edges. */
 main {
     max-width: 1200px;
     margin: 25px auto;
     padding: 0 20px;
 }
 
+/* Lay out summary cards side by side until the mobile breakpoint below. */
 .cards {
     display:flex;
     gap: 30px;
     padding:20px 0px;
 }
 
+/* Use the same background, padding, border, and corners for cards and larger panels. */
 .card, .section {
     background-color: lightblue;
     padding: 25px;
@@ -42,16 +48,19 @@ main {
     border: 3px solid black;
 }
 
+/* Give each summary card the same flex grow factor so they share available space. */
 .card {
     flex: 2;
 }
 
+/* Set the size and top spacing of the home summary card headings. */
 .card h4{
     margin-top: 0;
     font-size: 20px;
     font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif
 }
 
+/* Color income and expense amounts consistently in the cards and transaction rows. */
 .income {
     color: #218653
 }
@@ -60,11 +69,13 @@ main {
     color: red
 }
 
+/* Give the desktop transaction table an 80 percent width and collapse cell borders. */
 table {
     width: 80%;
     border-collapse: collapse;
 }
 
+/* Draw the neutral track and clip the category fill to its rounded corners. */
 .progress {
     height: 14px;
     background-color: #e5e5ee;
@@ -73,6 +84,8 @@ table {
     margin: 8px 0 18px;
 }
 
+/* Assign a distinct color to each category fill. The CSS widths are defaults. */
+/* The analytics renderer applies an inline width based on actual spending. */
 .housing-used {
     height: 100%;
     width: 88%;
@@ -95,4 +108,68 @@ table {
     height: 100%;
     width: 46%;
     background-color: #54a889;
+}
+/* Allow fields to wrap onto another row and align controls along the bottom. */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+}
+
+/* Stack a label’s text above its input or select with a small gap. */
+form label {
+    display: grid;
+    gap: 4px;
+}
+
+/* Use the surrounding font and constrain control widths to their containers. */
+input, select, button {
+    font: inherit;
+    max-width: 100%;
+}
+
+/* Keep table cells readable and break long amounts or descriptions when needed. */
+table th, table td {
+    padding: 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Allow horizontal scrolling inside the table wrapper on narrow layouts. */
+.table-scroll {
+    overflow-x: auto;
+}
+
+/* Emphasize category messages when spending reaches the alert threshold. */
+.budget-alert {
+    font-weight: bold;
+}
+
+/* Leave space between the month selector and the breakdown panel. */
+#analytics-month {
+    margin-bottom: 16px;
+}
+
+/* Wrap long questions or replies within the conversation panel. */
+#assistant-log {
+    overflow-wrap: anywhere;
+}
+
+/* Stack cards, compact the navigation links, and use the full table width on phones. */
+@media (max-width: 650px) {
+    .cards {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        display: inline-block;
+        padding: 6px;
+        margin-right: 6px;
+    }
+
+    table {
+        width: 100%;
+    }
 }
