@@ -6,7 +6,7 @@ body {
     color:black;
 }
 
-/* Give the shared masthead its own background and internal spacing. */
+/* Give the shared header its own background and internal spacing. */
 header {
     background-color:brown;
     color: white;
@@ -84,29 +84,25 @@ table {
     margin: 8px 0 18px;
 }
 
-/* Assign a distinct color to each category fill. The CSS widths are defaults. */
+/* Assign a distinct color to each category fill. */
 /* The analytics renderer applies an inline width based on actual spending. */
 .housing-used {
     height: 100%;
-    width: 88%;
     background-color: #6756c9;
 }
 
 .food-used {
     height: 100%;
-    width: 84%;
     background-color: #e6a04b;
 }
 
 .transport-used {
     height: 100%;
-    width: 70%;
     background-color: #4d94d6;
 }
 
 .other-used {
     height: 100%;
-    width: 46%;
     background-color: #54a889;
 }
 /* Allow fields to wrap onto another row and align controls along the bottom. */
