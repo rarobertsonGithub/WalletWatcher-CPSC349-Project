@@ -228,13 +228,32 @@ function setupHome() {
         byId("budget-status").textContent = `Removed the monthly limit for ${budgetCategory.value}.`;
     });
 
-    fillBudget();
-    renderHome();
-
-    return () => {
+    const refreshHome = () => {
         fillBudget();
         renderHome();
     };
+
+    byId("clear-wallet").addEventListener("click", () => {
+        if (!window.confirm("Permanently delete all saved transactions and budget limits from this browser?")) return;
+
+        const status = byId("clear-wallet-status");
+        try {
+            localStorage.removeItem(storageKey);
+        } catch {
+            status.textContent = "Could not clear local data.";
+            return;
+        }
+
+        wallet = { transactions: [], limits: {} };
+        byId("storage-status").hidden = true;
+        byId("transaction-status").textContent = "";
+        byId("budget-status").textContent = "";
+        refreshHome();
+        status.textContent = "Local wallet data cleared.";
+    });
+
+    refreshHome();
+    return refreshHome;
 }
 
 // Start with the current month. The same renderer handles month selection
