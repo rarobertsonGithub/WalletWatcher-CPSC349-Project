@@ -251,22 +251,24 @@ function setupAnalytics() {
         byId("analytics-expenses").textContent = money(totals.expenses);
         byId("analytics-net").textContent = money(totals.income - totals.expenses);
 
-        // Create a labeled bar for each expense category. With no expenses every
-        // share is zero. The text reports both the amount and the percentage.
+        // Compare each category’s spending with its recurring monthly limit.
         byId("category-breakdown").replaceChildren(...spendingCategories.map(category => {
             const spent = totals.categories[category];
-            const share = totals.expenses ? spent / totals.expenses * 100 : 0;
+            const limit = wallet.limits[category];
             const group = document.createElement("div");
             const label = document.createElement("p");
             const track = document.createElement("div");
             const bar = document.createElement("div");
-            label.textContent = `${category}: ${money(spent)} (${share.toFixed(1)}%)`;
+            const percentUsed = limit > 0 ? spent / limit * 100 : null;
+            label.textContent = budgetMessage(category, spent, limit);
+            if (percentUsed !== null) label.textContent += ` (${percentUsed.toFixed(1)}% used)`;
             track.className = "progress";
             // Hide the decorative bar from assistive technology because the label already
-            // contains its value. The inline width reflects this month’s actual share.
+            // contains its value.
             track.setAttribute("aria-hidden", "true");
             bar.className = `${category.toLowerCase()}-used`;
-            bar.style.width = `${share}%`;
+            const fill = percentUsed ?? (limit === 0 && spent > 0 ? 100 : 0);
+            bar.style.width = `${Math.min(fill, 100)}%`;
             track.append(bar);
             group.append(label, track);
             return group;
